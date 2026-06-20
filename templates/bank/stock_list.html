@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Blood Stock — Blood Bank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Blood Stock Management</h1>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 360px;gap:1.5rem;align-items:start;">
+  <div class="card">
+    <p class="section-title">Current Stock</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Units Available</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in stocks %}
+          <tr>
+            <td><strong>{{ s.blood_group }}</strong></td>
+            <td>{{ s.units }}</td>
+            <td><span class="status-tag status-{{ s.status }}">{{ s.get_status_display }}</span></td>
+            <td>{{ s.last_updated|date:"d M Y, H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" style="text-align:center;color:var(--gray-500);padding:2rem;">No stock records yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">Update / Add Stock</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<p style="color:var(--red);font-size:.8rem;margin-top:.3rem;">{{ field.errors|join:", " }}</p>{% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Update Stock</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

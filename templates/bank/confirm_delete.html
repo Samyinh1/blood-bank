@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Delete — Blood Bank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Confirm Delete</h1>
+</div>
+
+<div class="card form-card">
+  <p style="margin-bottom:1.25rem;color:var(--gray-700);">
+    Are you sure you want to delete <strong>{{ obj }}</strong>? This action cannot be undone.
+  </p>
+  <form method="post" style="display:flex;gap:.75rem;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="javascript:history.back()" class="btn btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

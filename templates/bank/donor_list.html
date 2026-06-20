@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Donors — Blood Bank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Donors</h1>
+  <a href="{% url 'add_donor' %}" class="btn btn-primary">+ Add Donor</a>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>Age</th>
+          <th>Contact</th>
+          <th>Units Donated</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for donor in donors %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ donor.name }}</strong></td>
+          <td><span class="badge badge-approved">{{ donor.blood_group }}</span></td>
+          <td>{{ donor.age }}</td>
+          <td>{{ donor.contact }}</td>
+          <td>{{ donor.units_donated }}</td>
+          <td>{{ donor.donated_on }}</td>
+          <td>
+            <form method="post" action="{% url 'delete_donor' donor.pk %}" onsubmit="return confirm('Delete this donor record?')">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger" style="padding:.3rem .7rem;font-size:.8rem;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" style="text-align:center;color:var(--gray-500);padding:2rem;">No donors recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

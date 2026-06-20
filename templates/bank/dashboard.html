@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Blood Bank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <span style="color:var(--gray-500);font-size:.88rem;">Welcome, {{ user.username }}</span>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-label">Total Blood Units</span>
+    <span class="stat-value">{{ total_units }}</span>
+  </div>
+  <div class="stat-card green">
+    <span class="stat-label">Total Donors</span>
+    <span class="stat-value">{{ donor_count }}</span>
+  </div>
+  <div class="stat-card yellow">
+    <span class="stat-label">Pending Requests</span>
+    <span class="stat-value">{{ pending_requests }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Blood Groups</span>
+    <span class="stat-value">{{ stocks.count }}</span>
+  </div>
+</div>
+
+<div class="card">
+  <p class="section-title">Blood Availability</p>
+  <div class="blood-grid">
+    {% for s in stocks %}
+    <div class="blood-card {{ s.status }}">
+      <div class="bg">{{ s.blood_group }}</div>
+      <div class="units">{{ s.units }} units</div>
+      <span class="status-tag status-{{ s.status }}">{{ s.get_status_display }}</span>
+    </div>
+    {% empty %}
+    <p style="color:var(--gray-500);grid-column:1/-1;padding:1rem 0;">No stock recorded yet. <a href="{% url 'stock_list' %}">Add stock</a>.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem;">
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <p class="section-title" style="margin:0;">Quick Actions</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.6rem;">
+      <a href="{% url 'add_donor' %}" class="btn btn-primary">+ Add Donor</a>
+      <a href="{% url 'add_request' %}" class="btn btn-outline">+ New Request</a>
+      <a href="{% url 'stock_list' %}" class="btn btn-outline">Manage Stock</a>
+    </div>
+  </div>
+  <div class="card">
+    <p class="section-title">Legend</p>
+    <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.88rem;">
+      <span><span class="status-tag status-available">Available</span> &nbsp;5+ units in stock</span>
+      <span><span class="status-tag status-low">Low</span> &nbsp;1–4 units remaining</span>
+      <span><span class="status-tag status-critical">Critical</span> &nbsp;0 units — needs donation</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
